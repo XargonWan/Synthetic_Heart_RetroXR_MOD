@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://mods/xargon.synth_rift/scripts/rift_summoner.gd" id="1_summoner"]
+[ext_resource type="Script" path="res://Scripts/Objects/highlights/pickable_highlight.gd" id="2_highlight"]
+
+; The body is the ring's footprint, a flat disc: nothing of it stands up, so a person (or Synth) walks over it.
+[sub_resource type="CylinderShape3D" id="Shape_body"]
+height = 0.04
+radius = 0.29
+
+[sub_resource type="CylinderShape3D" id="Shape_pointer"]
+height = 0.05
+radius = 0.29
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_pad"]
+friction = 0.8
+
+; The Synthetic Heart Rift Summoner, lite: a teleport pad lying on the floor (half the tube's base across, 3 cm high, the
+; origin on the floor in the middle). The same script as the tube with `lite` on: summoner_pad.gd builds the parts when it
+; enters the tree, the glass lights only while Synth is being teleported, and Synth is told it is a teleporter. Layer 4,
+; mask 196613 and the PointerArea on layer 21 are what every pickable here has (see rift_summoner.tscn).
+[node name="RiftPad" type="RigidBody3D" groups=["spawned"]]
+collision_layer = 4
+collision_mask = 196613
+mass = 12.0
+physics_material_override = SubResource("PhysMat_pad")
+linear_damp = 4.0
+angular_damp = 8.0
+script = ExtResource("1_summoner")
+lite = true
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("Shape_body")
+
+[node name="PickableHighlight" type="Node3D" parent="."]
+script = ExtResource("2_highlight")
+
+[node name="PointerArea" type="StaticBody3D" parent="."]
+collision_layer = 1048576
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PointerArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("Shape_pointer")

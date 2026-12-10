@@ -9,6 +9,8 @@
 extends RetroMod
 
 const SUMMONER_TYPE := "xargon.synth_rift:rift_summoner"
+## The lite one: a teleport pad on the floor, the tube's base with no tube. Permanent once anyone has used it, like the other.
+const PAD_TYPE := "xargon.synth_rift:rift_pad"
 const RiftFollow := preload("res://mods/xargon.synth_rift/scripts/rift_follow.gd")
 const LegacyIds := preload("res://mods/xargon.synth_rift/scripts/legacy_ids.gd")
 
@@ -19,6 +21,8 @@ func register(api: ModApi) -> void:
 	api.log_line("registering")
 	api.register_object(SUMMONER_TYPE, "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn",
 		{"label": "Synthetic Heart Rift Summoner"})
+	api.register_object(PAD_TYPE, "res://mods/xargon.synth_rift/scenes/rift_pad.tscn",
+		{"label": "Synthetic Heart Rift Pad (lite)"})
 	# "Follow me": told whenever a room is up, to bring Synth into one that has no Summoner of its own. A RetroXR without
 	# the hook keeps the pods' own answer (their _ready takes the call).
 	if api.has_method("on_scene_content_ready"):

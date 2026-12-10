@@ -32,6 +32,7 @@ const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
 const RiftOptionsPanel := preload("res://mods/xargon.synth_rift/scripts/rift_options_panel.gd")
 const SummonerModel := preload("res://mods/xargon.synth_rift/scripts/summoner_model.gd")
+const SummonerPad := preload("res://mods/xargon.synth_rift/scripts/summoner_pad.gd")
 const SummonerSounds := preload("res://mods/xargon.synth_rift/scripts/summoner_sounds.gd")
 const SummonerView := preload("res://mods/xargon.synth_rift/scripts/summoner_view.gd")
 const WorldView := preload("res://mods/xargon.synth_rift/scripts/world_view.gd")
@@ -96,6 +97,20 @@ const LIGHT_OFF := Color(0.9, 0.15, 0.1)
 const LIGHT_CYAN := Color(0.43, 1.0, 1.0)
 
 enum Phase { IDLE, CHARGING, ARRIVING, OPEN, LEAVING }
+
+## The lite Summoner: a teleport pad on the floor instead of the capsule (SummonerPad; scenes/rift_pad.tscn sets it). The
+## same machine, the same phases and the same link: only what is drawn, when it lights and what Synth is told it is differ.
+## Synth is told it is a teleporter and never a capsule (SummonerView.summoned_text).
+@export var lite := false
+## How alight the pad's glass is (0 dark, 1 whole), eased toward what the phase asks for, and the flash an arrival or a
+## departure throws over it, which dies away on its own.
+const PAD_RISE := 4.0
+const PAD_FALL := 0.9
+const PAD_FLASH_FALL := 1.6
+const PAD_CENTER_OF_MASS_Y := 0.01
+var _pad_mat: ShaderMaterial = null
+var _pad_glow := 0.0
+var _pad_flash := 0.0
 
 ## The shortest the charge sounds and looks. The probes shorten it.
 var charge_seconds := 2.8
@@ -190,13 +205,14 @@ signal phase_changed(phase: int)
 func _enter_tree() -> void:
 	if not _lamp_nodes.is_empty():
 		return
-	var parts: Dictionary = SummonerModel.build(self)
+	var parts: Dictionary = SummonerPad.build(self) if lite else SummonerModel.build(self)
 	_lamp_nodes = parts["lamp"]
 	_beam = parts["beam"]
 	_beam_mat = parts["beam_mat"]
 	_button = parts["button"]
 	_screen_mat = parts["screen_mat"]
 	_screen_label = parts["screen_label"]
+	_pad_mat = parts.get("pad_mat") as ShaderMaterial
 
 
 func _ready() -> void:
@@ -224,7 +240,7 @@ func _ready() -> void:
 		_signal_held = false
 		_ghost_settle = GHOST_SETTLE)
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-	center_of_mass = Vector3(0.0, CENTER_OF_MASS_Y, 0.0)
+	center_of_mass = Vector3(0.0, PAD_CENTER_OF_MASS_Y if lite else CENTER_OF_MASS_Y, 0.0)
 	angular_damp = maxf(angular_damp, 2.0)
 	_show_idle()
 	add_to_group("rift_summoner")
@@ -512,6 +528,8 @@ func _process(delta: float) -> void:
 		return
 	if not host_only:
 		_mirror_tick(delta)
+	if lite:
+		_pad_tick(delta)
 	match _phase:
 		Phase.CHARGING:
 			_charge_t += delta
@@ -540,6 +558,24 @@ func _process(delta: float) -> void:
 		_check_player()
 		_watch_room()
 		_watch_screens()
+
+
+## The lite pad's glass: alight while Synth is being teleported (the charge climbing, the arrival, the way back), dark
+## the rest of the time, so once they have stepped off it goes out by itself. Quick to light, slow to fade.
+func _pad_tick(delta: float) -> void:
+	if _pad_mat == null:
+		return
+	var target := 0.0
+	match _phase:
+		Phase.CHARGING:
+			var k := clampf(_charge_t / maxf(charge_seconds, 0.01), 0.0, 1.0)
+			var flicker := 0.5 + 0.5 * sin(_charge_t * (10.0 + 40.0 * k))
+			target = 0.2 + 0.7 * k * (0.75 + 0.25 * flicker)
+		Phase.ARRIVING, Phase.LEAVING:
+			target = 1.0
+	_pad_glow = move_toward(_pad_glow, target, delta * (PAD_RISE if target > _pad_glow else PAD_FALL))
+	_pad_flash = move_toward(_pad_flash, 0.0, delta * PAD_FLASH_FALL)
+	_pad_mat.set_shader_parameter("glow", _pad_glow + 0.6 * _pad_flash)
 
 
 func _animate_charge() -> void:
@@ -734,11 +770,11 @@ func _tell_synth_she_was_summoned() -> void:
 	_link.send_frame(Protocol.state(out, "", {"entities": _json_entities(placed)}))
 	var follow_me := RiftSettings.follow_me_on()
 	var text := SummonerView.summoned_text(_room_id(), placed,
-		{"from_room": _resumed_from, "followed": _followed, "resumed": _resumed} if (_resumed or _followed) else {}, follow_me)
+		{"from_room": _resumed_from, "followed": _followed, "resumed": _resumed} if (_resumed or _followed) else {}, follow_me, lite)
 	print("[Rift] telling Synth: %s" % text)
 	_link.send_frame(Protocol.event("summoned", text, "", 1.0,
 		{"room": _room_id(), "seen": _json_entities(placed), "resumed": _resumed, "followed": _followed,
-		"follow_me": follow_me}))
+		"follow_me": follow_me, "device": "teleporter" if lite else "capsule"}))
 
 
 ## Send them back: they step into the capsule and dissolve, the rift closes.
@@ -1075,11 +1111,11 @@ func _on_action(id: int, action: String, payload: Dictionary) -> void:
 		if action == "say":
 			_held_says.append(payload)
 			print("[Rift] verb #%d say held until they step out of the capsule: %s" % [id, str(payload.get("text", "")).left(60)])
-			_link.send_frame(Protocol.result(id, true, "held: you are still inside the capsule; your words come out when you step out"))
+			_link.send_frame(Protocol.result(id, true, "held: %s; your words come out when you step out" % SummonerView.in_transit_words(lite)))
 			return
 		if Protocol.is_known_verb(action):
 			print("[Rift] verb #%d %s refused: not out of the capsule yet" % [id, action])
-			_link.send_frame(Protocol.result(id, false, "not_out_yet: you are still inside the capsule, only `say` works until you step out"))
+			_link.send_frame(Protocol.result(id, false, "not_out_yet: %s, only `say` works until you step out" % SummonerView.in_transit_words(lite)))
 			return
 	await RiftDispatch.handle(_body, _link, id, action, payload)
 
@@ -1620,6 +1656,8 @@ func _screen_text(text: String) -> void:
 
 ## The burst when they arrive or leave: the lamp is thrown bright and settles.
 func _flash() -> void:
+	if lite:
+		_pad_flash = 1.0
 	_light_mat.emission_energy_multiplier = 8.0
 	var tw := create_tween()
 	tw.tween_property(_light_mat, "emission_energy_multiplier", 1.6, 0.6)

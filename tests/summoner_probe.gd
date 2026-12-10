@@ -127,7 +127,7 @@ func _ready() -> void:
 		plane.size = Vector2(12, 12)
 		ground.mesh = plane
 		add_child(ground)
-	var packed: PackedScene = load(SCENE)
+	var packed: PackedScene = load(OS.get_environment("PROBE_SCENE") if not OS.get_environment("PROBE_SCENE").is_empty() else SCENE)
 	_check(packed != null, "the scene loads")
 	if packed == null:
 		get_tree().quit(1)

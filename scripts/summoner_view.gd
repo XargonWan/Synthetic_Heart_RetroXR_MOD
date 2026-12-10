@@ -66,10 +66,14 @@ static func place(entities: Array, origin: Vector3, forward: Vector3) -> Array:
 ## `followed`: they came by themselves because the player changed room with "follow me" on, not because the player
 ## switched the pod on; `resumed` false then: the server began a new session (see the follow text).
 ## `follow_me`: the player's option, which Synth is told so it can say it ("I will come with you") and plan by it.
-static func summoned_text(room: String, placed: Array, resume: Dictionary = {}, follow_me: bool = false) -> String:
+## `lite`: the machine is the teleport pad, not the capsule. Synth is told what it is (a teleporter: a flat pad on the floor,
+## nothing to be inside of), so it never talks of a capsule or a tube it does not have.
+static func summoned_text(room: String, placed: Array, resume: Dictionary = {}, follow_me: bool = false, lite: bool = false) -> String:
 	# This is the FIRST PROMPT: it goes at the welcome, while they are still in the capsule, so the model has the charge
 	# and the climb out to make a greeting, and `say` is held until they step out.
 	var text := "You are being summoned into the RetroXR room '%s' through the Synthetic Heart Rift Summoner. You are inside its capsule and will step out, in front of the player, in a few seconds. " % room
+	if lite:
+		text = "You are being teleported into the RetroXR room '%s' through a Synthetic Heart teleporter. It is a teleporter, not a capsule: a flat pad on the floor whose glass glows blue while you cross. You will materialise on it and step off it, in front of the player, in a few seconds. " % room
 	var held := "Until you step out only `say` works, and what you say is held: it comes out of your mouth the moment you are out. "
 	if not resume.is_empty():
 		var from_room := str(resume.get("from_room", ""))
@@ -80,10 +84,16 @@ static func summoned_text(room: String, placed: Array, resume: Dictionary = {}, 
 			var same := "This is the same conversation going on: do not introduce yourself again. " if bool(resume.get("resumed", true)) \
 				else "You were with them a moment ago in the other room: do not introduce yourself again. "
 			text = "The player changed room, from the RetroXR room '%s' to the room '%s', and you followed them (their \"follow me\" option is on). You will appear right beside them in a few seconds, not out of a capsule. %s" % [from_room, room, same]
+			if lite:
+				text = text.replace("not out of a capsule", "not off a pad")
 		elif from_room != "" and from_room != room:
 			text = "You have come with the player from the RetroXR room '%s' to the room '%s', through the Synthetic Heart Rift Summoner there. You are inside its capsule and will step out in a few seconds. This is the same conversation going on: do not introduce yourself again. " % [from_room, room]
+			if lite:
+				text = "You have come with the player from the RetroXR room '%s' to the room '%s', through the Synthetic Heart teleporter there. It is a teleporter, not a capsule: you will materialise on its pad and step off it in a few seconds. This is the same conversation going on: do not introduce yourself again. " % [from_room, room]
 		else:
 			text = "The connection to you was cut for a moment and is back: you are in the RetroXR room '%s', inside the Summoner's capsule, and will step out in a few seconds. This is the same conversation going on: do not introduce yourself again. " % room
+			if lite:
+				text = "The connection to you was cut for a moment and is back: you are in the RetroXR room '%s', on the teleporter's pad (a teleporter, not a capsule), and will step off it in a few seconds. This is the same conversation going on: do not introduce yourself again. " % room
 	else:
 		text += "Say hello to them. "
 	text += held
@@ -121,6 +131,11 @@ static func _view_text(placed: Array) -> String:
 	if not behind_others.is_empty():
 		text += "Behind you there are %d more things. " % behind_others.size()
 	return text
+
+
+## Where they are until they are out, as a result line says it to the model.
+static func in_transit_words(lite: bool) -> String:
+	return "you are still being teleported (a teleporter, not a capsule)" if lite else "you are still inside the capsule"
 
 
 ## What Synth reads when the player changed room and they came along with their link and body intact ("follow me"): not a

@@ -249,6 +249,16 @@ func _resume() -> void:
 	_check(blip.contains("cut for a moment") and blip.contains("do not introduce yourself again") and not blip.contains("being summoned"), "the same room: a blip, not a summoning (%s)" % blip)
 	var followed := View.summoned_text("bedroom", placed, {"from_room": "root", "followed": true}, true)
 	_check(followed.contains("changed room") and followed.contains("followed them") and followed.contains("do not introduce yourself again"), "a pod that opened by itself says they followed the player (%s)" % followed)
+	# The lite pad: a teleporter, never a capsule (what Synth is told shapes what it says).
+	var lite_first := View.summoned_text("root", placed, {}, false, true)
+	_check(lite_first.contains("teleporter") and lite_first.contains("not a capsule") and lite_first.contains("pad") and lite_first.contains("Say hello") and lite_first.contains("only `say` works"), "the lite pad's first prompt says it is a teleporter and not a capsule, and still asks for the greeting (%s)" % lite_first)
+	var lite_all: Array = [lite_first, View.summoned_text("bedroom", placed, {"from_room": "root"}, false, true), View.summoned_text("root", placed, {"from_room": "root"}, false, true), View.summoned_text("bedroom", placed, {"from_room": "root", "followed": true}, true, true)]
+	var lite_leak := false
+	for text: String in lite_all:
+		lite_leak = lite_leak or text.contains("inside its capsule") or text.contains("inside the Summoner's capsule") or text.contains("out of a capsule")
+	_check(not lite_leak, "no lite prompt, new, moved, cut or followed, puts Synth inside a capsule (%s)" % str(lite_all))
+	_check(View.summoned_text("root", placed).contains("inside its capsule"), "and the tube's is as it was")
+	_check(View.in_transit_words(true).contains("teleported") and View.in_transit_words(false).contains("capsule") and not View.in_transit_words(true).contains("inside"), "the words for a verb that comes too early follow the machine")
 	var carried := View.carried_text("bedroom", "tardis", placed, true)
 	_check(carried.contains("came along") and carried.contains("already in the new room") and carried.contains("bedroom") and carried.contains("tardis"), "a crossing says where from and where to (%s)" % carried)
 	_check(not carried.contains("capsule") and not carried.contains("Say hello") and not carried.contains("Until you step out") and carried.contains("You cannot see the player"), "and has no capsule, no greeting, nothing held, and says what is in view")
