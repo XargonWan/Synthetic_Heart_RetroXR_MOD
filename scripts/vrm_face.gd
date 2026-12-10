@@ -5,7 +5,7 @@
 ##
 ##   1. face values  -- the server's emotion state (Karada `face` frames)
 ##   2. descriptor   -- frame-windowed expressions of the animation that is playing (think closes their eyes)
-##   3. overlay      -- `vrm_expression_set` targets (one active source)
+##   3. overlay      -- `avatar_expression_set` targets (one active source)
 ##   4. visemes      -- the mouth, last, so it wins over an emotion's mouth
 ##
 ## Logical names (eyes_closed, mouth_smile ...) go through the skin's persona `blendshape_map` to a VRM
@@ -38,10 +38,6 @@ var _binds: Dictionary = {}
 var _aliases: Dictionary = {}
 ## The skin's persona blendshape_map: logical name -> expression name; "visemes" -> {A: {name: scale}}.
 var blendshape_map: Dictionary = {}
-## The persona's `emotions`: an emotion name the server sends in a `face` frame -> the LOGICAL targets it is
-## (happy -> {mouth_smile: 0.25, eyes_smile: 0.2}), scaled by the value. A name that is not here is taken as a
-## VRM expression, as before.
-var emotions: Dictionary = {}
 
 var _face_values: Dictionary = {}
 var _overlay: Variant = null
@@ -213,7 +209,7 @@ func set_face_values(values: Dictionary) -> void:
 	_face_values = values
 
 
-## `vrm_expression_set` targets, or null for `vrm_expression_clear`.
+## `avatar_expression_set` targets, or null for `avatar_expression_clear`.
 func set_overlay(targets: Variant) -> void:
 	_overlay = targets if targets is Dictionary else null
 
@@ -246,7 +242,7 @@ func mouth_open() -> float:
 func update(delta: float) -> void:
 	var composed: Dictionary = {}
 	for name: String in _face_values:
-		_accumulate_emotion(composed, name, float(_face_values[name]))
+		_accumulate(composed, name, float(_face_values[name]))
 	for pair: Array in _descriptor_targets():
 		_accumulate(composed, str(pair[0]), float(pair[1]))
 	if _overlay is Dictionary:
@@ -275,22 +271,10 @@ func update(delta: float) -> void:
 	_write(composed)
 
 
-## The server's EMOTION state: `happy 0.65` is the persona's soft smile at 65%, never the model's "happy" expression
-## at 65% (that one is the whole joy face: eyes shut, mouth wide open, which on top of `relaxed 0.5` was the dopey
-## grin they wore for as long as the server held the emotion). The legacy WebUI reads it the same way (its
-## `__synth_emotion_face_presets`). An emotion with several targets on one expression keeps the strongest.
-func _accumulate_emotion(composed: Dictionary, name: String, value: float) -> void:
-	var preset: Variant = emotions.get(name)
-	if not (preset is Dictionary):
-		_accumulate(composed, name, value)
-		return
-	for logical: String in (preset as Dictionary):
-		var mapped: Variant = blendshape_map.get(logical)
-		var key: String = str(mapped) if mapped is String else logical
-		var weight := float((preset as Dictionary)[logical]) * value
-		composed[key] = maxf(float(composed.get(key, 0.0)), weight)
-
-
+## What Karada says is drawn as it is. The server resolves the emotion state per skin and scales it by what they are
+## doing (a micro-expression at rest, fuller while they speak: core/animation_handler.py `resolve_face_values`), so the
+## weights arrive final. Scaling them here too, as this body did for a while, drew a different face from the WebUI's
+## for the same state (the worried `surprised` with the mouth open).
 func _accumulate(composed: Dictionary, name: String, value: float) -> void:
 	var mapped: Variant = blendshape_map.get(name)
 	composed[str(mapped) if mapped is String else name] = value

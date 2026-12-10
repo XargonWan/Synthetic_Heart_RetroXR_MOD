@@ -171,16 +171,12 @@ func _face_cases(puppet: Node3D, skin: String) -> void:
 	face.update(0.016)
 	_check(_blend(face, "joy") < 0.01, "and lets go when it is dropped")
 	# Something else driving the blink: the automatic one stays out of it.
-	# Karada's face frame is an EMOTION state: `happy 0.65` is the persona's soft smile, not the whole joy face at 65%
-	# (eyes shut, mouth wide open: the dopey grin of the first sessions). Control: a name the persona does not know
-	# is still taken as a VRM expression, so the two readings are told apart.
-	face.set_face_values({"happy": 0.65, "relaxed": 0.5, "love": 0.01, "neutral": 0.3, "devotion": 0.28})
+	# Karada's face frame arrives FINAL (the server resolved it per skin and scaled it by what they are doing): it is
+	# drawn as it is, with no scaling of the body's own (that is what made the room's face differ from the WebUI's).
+	face.set_face_values({"mouth_smile": 0.07, "eyes_wide": 0.05})
 	face.update(0.016)
-	_check(_blend(face, "joy") > 0.05 and _blend(face, "joy") < 0.25, "happy 0.65 is a gentle smile (joy %.2f), not 0.65" % _blend(face, "joy"))
-	_check(_blend(face, "fun") < 0.01, "relaxed is not the model's `fun` face (%.2f)" % _blend(face, "fun"))
-	face.set_face_values({"joy": 0.65})
-	face.update(0.016)
-	_check(absf(_blend(face, "joy") - 0.65) < 0.01, "a name the persona has no emotion for still reaches the model as it is (%.2f)" % _blend(face, "joy"))
+	_check(absf(_blend(face, "joy") - 0.07) < 0.01, "a weight from Karada is drawn as sent (joy %.3f)" % _blend(face, "joy"))
+	_check(absf(_blend(face, "surprised") - 0.05) < 0.01, "and so is the next one (surprised %.3f)" % _blend(face, "surprised"))
 	face.set_face_values({})
 	face.update(0.016)
 

@@ -876,7 +876,7 @@ func on_karada(kind: String, payload: Dictionary) -> void:
 			_face_state["values"] = values
 			_face_call("set_face_values", values)
 		"expression":
-			if str(payload.get("type", "")) == "vrm_expression_clear":
+			if str(payload.get("type", "")) == "avatar_expression_clear":
 				_face_state["overlay"] = null
 			else:
 				print("[Rift] Karada expression: %s" % str(payload))

@@ -198,9 +198,6 @@ func set_persona(persona: Dictionary) -> void:
 	if face != null and persona.get("blendshape_map") is Dictionary:
 		face.set("blendshape_map", persona["blendshape_map"])
 		print("[Rift] their face map: %d names" % (persona["blendshape_map"] as Dictionary).size())
-	if face != null and persona.get("emotions") is Dictionary:
-		face.set("emotions", persona["emotions"])
-		print("[Rift] their emotions: %s" % ", ".join(PackedStringArray((persona["emotions"] as Dictionary).keys())))
 
 
 # ── fading them in and out ────────────────────────────────────────────────────
