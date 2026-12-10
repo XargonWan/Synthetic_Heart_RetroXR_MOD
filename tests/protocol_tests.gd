@@ -56,13 +56,17 @@ func _eq(got: Variant, want: Variant, what: String) -> void:
 
 
 func _urls() -> void:
-	var want := "ws://192.168.1.5:8080/api/vessel/retroxr/ws"
+	var want := "ws://192.168.1.5:8080/x/official/retroxr/ws/rift"
 	for spelling: String in ["192.168.1.5:8080", "http://192.168.1.5:8080", "ws://192.168.1.5:8080/",
 			"http://192.168.1.5:8080/some/page", "  192.168.1.5:8080  "]:
 		_eq(Protocol.socket_url(spelling), want, "address '%s'" % spelling)
-	_eq(Protocol.socket_url("https://synth.example"), "wss://synth.example/api/vessel/retroxr/ws", "https -> wss")
-	_eq(Protocol.socket_url("wss://synth.example:9"), "wss://synth.example:9/api/vessel/retroxr/ws", "wss kept")
+	_eq(Protocol.socket_url("https://synth.example"), "wss://synth.example/x/official/retroxr/ws/rift", "https -> wss")
+	_eq(Protocol.socket_url("wss://synth.example:9"), "wss://synth.example:9/x/official/retroxr/ws/rift", "wss kept")
 	_eq(Protocol.socket_url(""), "", "empty address")
+	_eq(Protocol.socket_url("https://synth.example", "", true), "wss://synth.example/api/vessel/retroxr/ws", "the older plugin's route")
+	_eq(Protocol.socket_urls("h:1", "t"), ["ws://h:1/x/official/retroxr/ws/rift?token=t", "ws://h:1/api/vessel/retroxr/ws?token=t"], "the extension's route first, the older one behind it")
+	_eq(Protocol.socket_urls("h:1", "", true), ["ws://h:1/api/vessel/retroxr/ws", "ws://h:1/x/official/retroxr/ws/rift"], "a server that answered the older route last time is asked it first")
+	_eq(Protocol.socket_urls(""), ["", ""], "no address, no routes")
 	_eq(Protocol.socket_url("http://"), "", "scheme only")
 	_eq(Protocol.persona_urls({"skin": "Rei", "persona": {"url": "/skins/Rei/persona.json"}}, "/avatars/model_x.vrm"),
 		["/skins/Rei/persona.json", "/avatars/persona.json"], "the persona the server names first, no repeats")
@@ -73,7 +77,7 @@ func _urls() -> void:
 	_eq(clip, {"type": "audio", "id": 7, "format": "wav", "data": "AQID+g==", "actor": "player"}, "a voice clip frame")
 	_eq(Marshalls.base64_to_raw(String(clip["data"])), PackedByteArray([1, 2, 3, 250]), "and its bytes come back whole")
 	# A token with characters that would break a query string is escaped.
-	_eq(Protocol.socket_url("h:1", "a b&c=d"), "ws://h:1/api/vessel/retroxr/ws?token=a%20b%26c%3Dd", "token escaped")
+	_eq(Protocol.socket_url("h:1", "a b&c=d"), "ws://h:1/x/official/retroxr/ws/rift?token=a%20b%26c%3Dd", "token escaped")
 
 
 func _verbs() -> void:
@@ -138,13 +142,13 @@ func _tls() -> void:
 	for host: String in ["", "example.com", "synth.example.com", "8.8.8.8", "172.32.0.1", "172.15.0.1",
 			"192.169.1.1", "11.0.0.1", "1.2.3", "2001:db8::1"]:
 		_check(not Protocol.is_private_host(host), "'%s' is not local" % host)
-	_check(Protocol.trusts_unverified_tls("wss://localhost:8000/api/vessel/retroxr/ws"), "wss to localhost is trusted")
+	_check(Protocol.trusts_unverified_tls("wss://localhost:8000/x/official/retroxr/ws/rift"), "wss to localhost is trusted")
 	_check(Protocol.trusts_unverified_tls("wss://192.168.1.5:8000/x"), "wss to the LAN is trusted")
 	_check(not Protocol.trusts_unverified_tls("wss://synth.example.com/x"), "wss to a public host is verified")
 	_check(not Protocol.trusts_unverified_tls("ws://localhost:8000/x"), "plain ws has no certificate to trust")
 	# The whole path from what a player types, the way the Summoner builds it.
 	_check(Protocol.trusts_unverified_tls(Protocol.socket_url("https://localhost:8000/")), "https://localhost:8000/ ends up trusted")
-	_eq(Protocol.socket_url("https://localhost:8000/", ""), "wss://localhost:8000/api/vessel/retroxr/ws", "and an empty password adds no token")
+	_eq(Protocol.socket_url("https://localhost:8000/", ""), "wss://localhost:8000/x/official/retroxr/ws/rift", "and an empty password adds no token")
 
 
 ## Where the skin's files are fetched from: the same server as the socket.

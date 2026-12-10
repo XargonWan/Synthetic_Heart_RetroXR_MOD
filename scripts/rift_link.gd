@@ -37,6 +37,14 @@ var _peer: WebSocketPeer = null
 var _hello: Dictionary = {}
 var _waited := 0.0
 var _draining: Array = []
+## The other route to try when the first is refused before the socket ever opens (a server on the older plugin has no
+## extension route, and answers it with a 403 at the handshake).
+var _fallback_url := ""
+var _fallback_is_legacy := false
+var _url_is_legacy := false
+## Which route answered last in this session: tried first the next time, so a server that only has the old one is not asked
+## the new one on every summon. A new session (a restart) asks the new one again, so an upgraded server is found.
+static var prefer_legacy := false
 const DRAIN_SECONDS := 2.0
 const OUTBOUND_BUFFER_BYTES := 4 * 1024 * 1024
 
@@ -46,7 +54,7 @@ func is_open() -> bool:
 
 
 ## Open the rift. `hello` is the first frame (Protocol.hello(...)).
-func open_rift(url: String, hello: Dictionary) -> bool:
+func open_rift(url: String, hello: Dictionary, fallback_url: String = "", legacy: bool = false) -> bool:
 	if state != State.CLOSED:
 		print("[Rift] open_rift ignored: link is %s" % State.keys()[state])
 		return false
@@ -54,6 +62,9 @@ func open_rift(url: String, hello: Dictionary) -> bool:
 		print("[Rift] open_rift refused: no server address (set it in the mod's settings)")
 		closed.emit("no_server")
 		return false
+	_fallback_url = fallback_url
+	_url_is_legacy = legacy
+	_fallback_is_legacy = not legacy
 	_peer = WebSocketPeer.new()
 	# The default outbound buffer is 64 KiB, and a spoken clip is base64 text: a couple of seconds already
 	# overflowed it, `send_text` answered ERR_OUT_OF_MEMORY and the clip was dropped without a word (2026-11-05).
@@ -134,6 +145,16 @@ func _process(delta: float) -> void:
 			var code := _peer.get_close_code()
 			var why := _peer.get_close_reason()
 			print("[Rift] socket closed (code=%d reason=%s)" % [code, why])
+			if state == State.CONNECTING and not _fallback_url.is_empty():
+				# Never opened: this route is not the server's. Ask the other one before giving up.
+				var next := _fallback_url
+				var next_legacy := _fallback_is_legacy
+				print("[Rift] the %s route was refused (the server may not have it): trying the %s one" % [
+					"older" if _url_is_legacy else "new", "older" if next_legacy else "new"])
+				_peer = null
+				state = State.CLOSED
+				open_rift(next, _hello, "", next_legacy)
+				return
 			_finish("server_closed" if state == State.OPEN else "refused")
 
 
@@ -155,7 +176,8 @@ func _on_frame(text: String) -> void:
 	match String(frame["type"]):
 		"welcome":
 			state = State.OPEN
-			print("[Rift] open (session=%s)" % str(frame.get("session")))
+			prefer_legacy = _url_is_legacy
+			print("[Rift] open (session=%s, over the %s route)" % [str(frame.get("session")), "older" if _url_is_legacy else "new"])
 			opened.emit(frame)
 		"error":
 			print("[Rift] server refused: %s (%s)" % [str(frame.get("code")), str(frame.get("message"))])

@@ -1,5 +1,5 @@
 ## End-to-end probe: the mod's link, dispatch and body against a REAL Synth rift
-## socket (core/vessel_retroxr_api.py). Needs a server, so it is a probe, not a test.
+## socket (the RetroXR extension). Needs a server, so it is a probe, not a test.
 ##
 ##   XENU_SYNTH_URL=127.0.0.1:8765 godot --headless --path RetroXR \
 ##       --script res://mods/xargon.synth_rift/tests/e2e_probe.gd

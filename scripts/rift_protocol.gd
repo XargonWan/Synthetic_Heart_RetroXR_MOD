@@ -1,14 +1,17 @@
 ## RiftProtocol — the frames spoken with Synthetic Heart over the rift socket.
 ##
 ## Pure: no nodes, no network, so the tests can read it. The same protocol is
-## documented from Synth's side in plugins/rift_vessel/retroxr/guide.md.
+## documented from Synth's side in extensions/retroxr/guide.md (official plugins repository).
 ##
 ##   mod -> synth   hello / event / state / action_result / request_assets / audio
 ##   synth -> mod   welcome / action / assets / transcript / error
 extends RefCounted
 
 const PROTOCOL := 1
-const SOCKET_PATH := "/api/vessel/retroxr/ws"
+## Where a server with the RetroXR extension (it needs the VRM renderer extension too) answers.
+const SOCKET_PATH := "/x/official/retroxr/ws/rift"
+## Where a server with the older built-in Rift Vessel plugin answers. The frames are the same on both.
+const LEGACY_SOCKET_PATH := "/api/vessel/retroxr/ws"
 
 ## Verbs Synth may ask for. Anything else is answered "unknown_verb": the body
 ## never plays, and nothing here writes input to a console.
@@ -46,7 +49,7 @@ static func is_known_verb(verb: String) -> bool:
 
 ## "http://host:8080", "https://host", "ws://host:8080/" or a bare "host:8080"
 ## all name the same server. Returns the full socket URL, token included.
-static func socket_url(server: String, token: String = "") -> String:
+static func socket_url(server: String, token: String = "", legacy: bool = false) -> String:
 	var s := server.strip_edges()
 	if s.is_empty():
 		return ""
@@ -61,10 +64,20 @@ static func socket_url(server: String, token: String = "") -> String:
 		s = s.substr(0, s.find("/"))
 	if s.is_empty():
 		return ""
-	var url := ("wss://" if secure else "ws://") + s + SOCKET_PATH
+	var url := ("wss://" if secure else "ws://") + s + (LEGACY_SOCKET_PATH if legacy else SOCKET_PATH)
 	if not token.is_empty():
 		url += "?token=" + token.uri_encode()
 	return url
+
+
+## The two ways in, the one to try first and the one to fall back to: the extension's route and the older plugin's, in the
+## order `legacy_first` asks (a server that only had the old one answered it last time). Empty strings when there is no address.
+static func socket_urls(server: String, token: String = "", legacy_first: bool = false) -> Array:
+	var current := socket_url(server, token, false)
+	var old := socket_url(server, token, true)
+	if current.is_empty():
+		return ["", ""]
+	return [old, current] if legacy_first else [current, old]
 
 
 ## Where the same server answers plain requests: "https://host:8000/" or "wss://host:8000" ->

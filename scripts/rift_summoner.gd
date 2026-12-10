@@ -432,7 +432,8 @@ func _begin_summon(followed: bool = false) -> void:
 	_beside = false
 	var settings: Dictionary = RiftSettings.load_settings()
 	var server := RiftSettings.server_of(settings)
-	var url: String = Protocol.socket_url(server, str(settings.get("token", "")))
+	var routes: Array = Protocol.socket_urls(server, str(settings.get("token", "")), RiftLink.prefer_legacy)
+	var url := str(routes[0])
 	var hello: Dictionary = Protocol.hello(_room_id(), ["motion", "speech"],
 		Protocol.WANTED_ANIMATIONS, MOD_VERSION, _resume_session, RiftSettings.follow_me_on())
 	print("[Rift] summoning (room=%s%s)" % [_room_id(), ", asking to resume session %s" % _resume_session if _resume_session != "" else ""])
@@ -458,7 +459,7 @@ func _begin_summon(followed: bool = false) -> void:
 		_play(_sfx, "rise")
 		if not _sfx.finished.is_connected(_on_rise_finished):
 			_sfx.finished.connect(_on_rise_finished)
-	if not _link.open_rift(url, hello):
+	if not _link.open_rift(url, hello, str(routes[1]), RiftLink.prefer_legacy):
 		# open_rift has already said why, through closed(); nothing more to do.
 		pass
 
@@ -1537,19 +1538,14 @@ func _check_player() -> void:
 
 ## The room's id: SceneManager's ("bedroom", "arcade") when it names the scene that is up. The scene node's own name is the
 ## fallback and is NOT a room's identity (every RetroXR room is called "Root"; see `_scene_instance`).
-const ROOM_CATALOG_PATH := "res://Scripts/Data/room_catalog.gd"
-
-
 func _room_id() -> String:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return "room"
 	var sm := get_node_or_null("/root/SceneManager")
-	if sm != null and scene.scene_file_path != "" and ResourceLoader.exists(ROOM_CATALOG_PATH):
+	if sm != null and scene.scene_file_path != "":
 		var id := str(sm.get("current_scene_id"))
-		var catalog: Variant = load(ROOM_CATALOG_PATH)
-		if id != "" and catalog is GDScript and bool((catalog as GDScript).call("has", id)) \
-				and str((catalog as GDScript).call("path_of", id)) == scene.scene_file_path:
+		if id != "" and RoomCatalog.has(id) and RoomCatalog.path_of(id) == scene.scene_file_path:
 			return id
 	return str(scene.name).to_lower()
 

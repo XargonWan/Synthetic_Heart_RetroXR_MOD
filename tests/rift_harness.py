@@ -1,24 +1,27 @@
-"""Run: python rift_harness.py   (SYNTH_REPO, GODOT, RETROXR_PROJECT override the paths).
-Drive the REAL Synth rift socket against the RetroXR mod's probe (Godot, headless).
+"""Run: python rift_harness.py   (SYNTH_REPO, PLUGINS_REPO, GODOT, RETROXR_PROJECT override the paths).
+Drive the REAL rift socket against the RetroXR mod's probe (Godot, headless).
 
-Server side = core.vessel_retroxr_api + the real RetroXRConnector; only the Rift Vessel
-plugin is faked (it needs the whole Synth runtime). Verbs go through connector.act().
+Server side = the RetroXR extension (``extensions/retroxr`` of the official plugins repository: its Door and its
+connector, unchanged) behind a real WebSocket route; only the Core's API the extension calls (the Vessel's enter and
+leave, her body, voice, Karada, Goals) is played by this file. Verbs go through connector.act().
 """
-import asyncio, os, sys
+import asyncio, importlib, os, sys, types
 
 SYNTH = os.environ.get("SYNTH_REPO", os.path.expanduser("~/gits/Synthetic_Heart"))
+PLUGINS = os.environ.get("PLUGINS_REPO", os.path.expanduser("~/gits/synthetic-heart-official-plugins"))
 sys.path.insert(0, SYNTH); os.chdir(SYNTH)
+sys.path.insert(0, os.path.join(PLUGINS, "extensions", "retroxr"))
 
 import uvicorn
-from fastapi import FastAPI
-from core import core_initializer
-from plugins.rift_vessel.retroxr import api as vessel_retroxr_api
-from core.vessel_registry import VESSEL_REGISTRY
-import plugins.rift_vessel.retroxr.retroxr  # registers the connector
-from plugins.rift_vessel.vessel_base import VesselActionResult
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from core import webui_auth
+from plugins.rift_vessel.embodiment_assets import describe_assets
+
+ext_main = importlib.import_module("ext_main")
+connector_mod = importlib.import_module("connector")
 
 # WRONGPW=1: the server wants a token the probe does not type, so the rift must be refused.
-vessel_retroxr_api.webui_auth.configured_token = (lambda: "the-real-token") if os.environ.get("WRONGPW") else (lambda: None)
+webui_auth.configured_token = (lambda: "the-real-token") if os.environ.get("WRONGPW") else (lambda: None)
 PORT = 8765
 # HOST=1 runs Godot on the host through flatpak-spawn (needed from a flatpak session).
 # PROBE=summoner runs the Summoner OBJECT (needs the autoloads); default is the headless link+body.
@@ -27,7 +30,7 @@ PROBE_ARGS = (["res://mods/xargon.synth_rift/tests/summoner_probe.tscn"] if os.e
               else ["res://mods/xargon.synth_rift/tests/follow_e2e_probe.tscn"] if os.environ.get("PROBE") == "follow"
               else ["res://mods/xargon.synth_rift/tests/carry_e2e_probe.tscn"] if os.environ.get("PROBE") == "carry"
               else ["--script", "res://mods/xargon.synth_rift/tests/e2e_probe.gd"])
-GODOT = os.environ.get("GODOT", os.path.expanduser("~/Godot/Godot_v4.7.2-stable_linux.x86_64"))
+GODOT = os.environ.get("GODOT", os.path.expanduser("~/Godot/Godot_v4.8-retroxr_linux.x86_64"))
 PROJECT = os.environ.get("RETROXR_PROJECT", os.path.expanduser("~/gits/RetroXR-xargon/RetroXR"))
 
 
@@ -35,38 +38,123 @@ EVENTS = []
 GAZE_FLAG = ""   # the file the probe writes once its gaze test is over
 
 
-class FakePlugin:
-    async def connect_world(self, connector_name=None, overrides=None):
-        conn = VESSEL_REGISTRY.load_connector(connector_name)
-        def on_event(e):
-            EVENTS.append(e)
-            print("[synth] event:", e.event_type, "|", e.summary)
-        ok = await conn.connect({}, on_event)
-        return VesselActionResult(ok=ok, data={"session_id": "harness-1"})
-
-    async def disconnect_world(self, connector_name=None):
-        await VESSEL_REGISTRY.load_connector(connector_name).disconnect()
-        return VesselActionResult(ok=True)
-
-
-core_initializer.PLUGIN_REGISTRY["vessel_plugin"] = FakePlugin()
-
-
 class FakeAuris:
     """Their ears, without an engine: reads the WAV the mod sent (a real file) and says what it was."""
     heard = []
 
-    async def transcribe_audio(self, file_path, mime_type=None, engine_name=None):
-        import wave
-        from plugins.auris_base import AurisTranscriptResult
-        with wave.open(file_path, "rb") as w:
-            FakeAuris.heard.append((w.getframerate(), w.getnchannels(), w.getnframes()))
-        return AurisTranscriptResult(text="bring me the game boy", language="en")
+
+class Ctx:
+    """The Core's API as the extension sees it (``ctx``), played by this harness."""
+
+    def __init__(self):
+        self.sockets = {}
+        self.connector = None
+        outer = self
+
+        class Log:
+            def _w(self, level, m):
+                if level != "debug":
+                    print(f"[ext:{level}] {m}")
+            def debug(self, m): self._w("debug", m)
+            def info(self, m): self._w("info", m)
+            def warning(self, m): self._w("warning", m)
+            def error(self, m): self._w("error", m)
+
+        class Web:
+            async def ws_send(self, conn_id, frame):
+                ws = outer.sockets.get(conn_id)
+                if ws is None:
+                    return False
+                try:
+                    await ws.send_text(frame)
+                    return True
+                except Exception:
+                    return False
+
+            async def ws_close(self, conn_id, code=1000):
+                ws = outer.sockets.get(conn_id)
+                if ws is not None:
+                    try:
+                        await ws.close(code=code)
+                    except Exception:
+                        pass
+
+        class Vessels:
+            async def enter(self, name):
+                def emit_event(event):
+                    e = types.SimpleNamespace(**event)
+                    EVENTS.append(e)
+                    print("[synth] event:", e.event_type, "|", e.summary)
+                async def emit(event):
+                    emit_event(event)
+                    return True
+                ok = await outer.connector.connect({}, emit)
+                return {"ok": ok, "detail": outer.connector.last_error, "session_id": "harness-1"}
+
+            async def leave(self, name):
+                await outer.connector.disconnect()
+                return {"ok": True}
+
+            async def busy(self, name, seconds, verb): return None
+            async def forget_chat(self, name): return True
+            async def describe_body(self, name, wanted=None):
+                return await describe_assets(wanted)
+
+        class Voice:
+            async def synthesize(self, text, engine=""): return None
+            async def play(self, path, text="", engine=""): return True
+            async def transcribe(self, path, mime=""):
+                import wave
+                with wave.open(str(path), "rb") as w:
+                    FakeAuris.heard.append((w.getframerate(), w.getnchannels(), w.getnframes()))
+                return {"text": "bring me the game boy", "language": "en"}
+
+        class Karada:
+            async def subscribe(self): return {"animation": {"state": "idle"}, "presence": None}
+            async def unsubscribe(self): return True
+            async def set_presence(self, state): return state
+
+        class Goals:
+            async def add(self, name, description, **kw): return {"status": "ok", "goal": {"description": description}}
+            async def note(self, name, note, **kw): return {"status": "ok"}
+            async def complete(self, name, **kw): return {"status": "ok"}
+            async def abandon(self, name, **kw): return {"status": "ok"}
+            async def active(self, name, world=None): return None
+
+        self.log, self.web, self.vessels = Log(), Web(), Vessels()
+        self.voice, self.karada, self.goals = Voice(), Karada(), Goals()
+
+    def inbox_path(self, name="file"):
+        import tempfile
+        return __import__("pathlib").Path(tempfile.mkdtemp(prefix="rift_inbox_")) / name
 
 
-core_initializer.PLUGIN_REGISTRY["auris_plugin"] = FakeAuris()
+CTX = Ctx()
+CONN = connector_mod.RetroXRConnector(CTX)
+CTX.connector = CONN
+DOOR = ext_main.Door(CTX, CONN)
 app = FastAPI()
-app.include_router(vessel_retroxr_api.create_retroxr_router())
+
+
+async def rift_socket(ws: WebSocket):
+    # The Core gates every extension socket behind the WebUI token, as it did the old route.
+    if not webui_auth.websocket_authorized(ws):
+        await ws.close(code=4401, reason="Invalid or missing API token")
+        return
+    await ws.accept()
+    conn_id = f"h{id(ws)}"
+    CTX.sockets[conn_id] = ws
+    DOOR.on_open(conn_id, "rift", {})
+    try:
+        while True:
+            DOOR.on_message(conn_id, await ws.receive_text())
+    except WebSocketDisconnect:
+        pass
+    finally:
+        DOOR.on_closed(conn_id)
+        await asyncio.sleep(0.05)
+        CTX.sockets.pop(conn_id, None)
+
 
 # What the mod downloads their body from: the real Karada skin files and their hash manifest,
 # served the way Synth does (/skins static, /api/karada/assets/manifest).
@@ -87,6 +175,17 @@ with wave.open(str(MEDIA / "hello.wav"), "wb") as w:
 app.mount("/media", StaticFiles(directory=str(MEDIA)), name="media")
 
 
+# OLD_ROUTE_ONLY=1: a server on the older Rift Vessel plugin. It has no extension route, and the Core answers a socket to
+# an extension it does not serve by closing it before the handshake (the client sees a 403): the mod must fall back.
+if os.environ.get("OLD_ROUTE_ONLY"):
+    @app.websocket("/x/official/retroxr/ws/rift")
+    async def _no_extension(ws: WebSocket):
+        await ws.close(code=1008)
+    app.websocket("/api/vessel/retroxr/ws")(rift_socket)
+else:
+    app.websocket("/x/official/retroxr/ws/rift")(rift_socket)
+
+
 @app.get("/api/karada/assets/manifest")
 async def _manifest():
     return _build_asset_manifest(SKINS)
@@ -104,7 +203,7 @@ async def drive():
 
 
 async def _drive():
-    conn = VESSEL_REGISTRY.load_connector("retroxr")
+    conn = CONN
     for _ in range(900):
         if conn.is_connected:
             break
@@ -177,22 +276,22 @@ async def _drive():
         # They are greeting the player: Karada's states wait until they are done (that is the point), so let them finish.
         await asyncio.sleep(7.0)
         # Karada: their avatar thinks, then speaks (a real clip from /media), then is idle again.
-        await conn.send_frame({"type": "karada", "kind": "animation", "payload": {"type": "vrm_animation_v2", "state": "think"}})
+        await conn.send_frame({"type": "karada", "kind": "animation", "payload": {"type": "avatar_animation", "state": "think"}})
         await asyncio.sleep(2.0)
         await conn.send_frame({"type": "karada", "kind": "audio", "payload": {
             "type": "tts-play", "url": "/media/hello.wav", "audio_duration_s": 1.0, "text": "Ciao dal server"}})
         await asyncio.sleep(2.5)
-        await conn.send_frame({"type": "karada", "kind": "animation", "payload": {"type": "vrm_animation_v2", "state": "idle"}})
+        await conn.send_frame({"type": "karada", "kind": "animation", "payload": {"type": "avatar_animation", "state": "idle"}})
         # The postures and activities their skin has clips for: their hands play a game (a layer over their legs), they
         # crouches and stands up (the clip that ends the state plays in between), they sit.
         for state, wait in (("gaming", 2.0), ("crouch", 2.0), ("idle", 4.5), ("sit", 2.0), ("idle", 1.0)):
-            await conn.send_frame({"type": "karada", "kind": "animation", "payload": {"type": "vrm_animation_v2", "state": state}})
+            await conn.send_frame({"type": "karada", "kind": "animation", "payload": {"type": "avatar_animation", "state": state}})
             await asyncio.sleep(wait)
         # Their face (an emotion, by the logical name the persona maps), then a change of skin (the same one,
         # which is enough to see their body replaced).
-        await conn.send_frame({"type": "karada", "kind": "face", "payload": {"type": "vrm_face", "values": {"mouth_smile": 0.7}}})
+        await conn.send_frame({"type": "karada", "kind": "face", "payload": {"type": "avatar_face", "values": {"mouth_smile": 0.7}}})
         await asyncio.sleep(1.0)
-        await conn.send_frame({"type": "karada", "kind": "model", "payload": {"type": "vrm_model", "name": "Rei", "url": "/skins/Rei/model.vrm"}})
+        await conn.send_frame({"type": "karada", "kind": "model", "payload": {"type": "avatar_model", "name": "Rei", "url": "/skins/Rei/model.vrm"}})
         await asyncio.sleep(4.0)
         # The probe types a line to them through the chat page: it must arrive as a player's chat.
         for _ in range(100):
@@ -237,9 +336,9 @@ async def _drive():
     # bypass the connector: a raw frame the MOD must refuse on its own
     fut = asyncio.get_running_loop().create_future()
     conn._pending[999] = fut
-    await conn._ws.send_json({"type": "action", "id": 999, "action": "press_button", "payload": {}})
+    await CTX.web.ws_send(conn.conn, __import__("json").dumps({"type": "action", "id": 999, "action": "press_button", "payload": {}}))
     show("press_button RAW to the mod", await asyncio.wait_for(fut, 5))
-    show("state frame seen", VesselActionResult(ok=bool(conn._state), data=conn._state))
+    show("state frame seen", types.SimpleNamespace(ok=bool(conn._state), detail="", data=conn._state))
     if os.environ.get("PROBE") == "summoner":
         for _ in range(80):
             if any(e.event_type == "sighting" and "Vase" in e.summary for e in EVENTS):
@@ -252,7 +351,7 @@ async def _drive():
         await asyncio.sleep(12)   # the probe looks at how they behave when nobody is asking their anything
     await inspect_through_the_socket(conn)
     await explore_through_the_socket(conn)
-    await FakePlugin().disconnect_world("retroxr")
+    await CTX.vessels.leave("retroxr")
 
 
 async def wait_event(kind, timeout=70.0):
@@ -381,7 +480,7 @@ async def main():
     if os.environ.get("HOST"):
         # Run Godot on the host from inside a flatpak (the GDExtensions only load there;
         # loopback is shared). The probe's own variables go in with --env.
-        keys = ("GAZE_DONE_FILE", "XENU_SYNTH_URL", "XENU_SYNTH_TOKEN", "PROBE_SERVER", "PROBE_EXPECT", "XDG_DATA_HOME", "SHOTS", "CHARGE", "PROBE_TIMEOUT", "PROBE_GHOST")
+        keys = ("GAZE_DONE_FILE", "XENU_SYNTH_URL", "XENU_SYNTH_TOKEN", "PROBE_SERVER", "PROBE_EXPECT", "XDG_DATA_HOME", "SHOTS", "CHARGE", "PROBE_TIMEOUT", "PROBE_GHOST", "PROBE_SCENE", "OLD_ROUTE_ONLY")
         cmd = ["flatpak-spawn", "--host", *[f"--env={k}={env[k]}" for k in keys if k in env], *cmd]
     proc = await asyncio.create_subprocess_exec(
         *cmd,
