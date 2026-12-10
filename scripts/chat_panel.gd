@@ -5,8 +5,8 @@
 ## keeps the log, this shows it and hands what is written back.
 extends FloatingObjectPanel3D
 
-const RiftSettings := preload("res://mods/xenu.synth_rift/scripts/rift_settings.gd")
-const PANEL_SCENE := preload("res://mods/xenu.synth_rift/scenes/chat_panel.tscn")
+const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
+const PANEL_SCENE := preload("res://mods/xargon.synth_rift/scenes/chat_panel.tscn")
 const NODE_NAME := "ChatPanel"
 ## UNDER them: low in front of their feet, toward the player, where a person looks down to read.
 const HEIGHT := 0.55

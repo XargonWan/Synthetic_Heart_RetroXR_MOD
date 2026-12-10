@@ -1,12 +1,12 @@
 ## What they know about a screen in front of them (SynthWatching): pure, so no room is needed.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/watching_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/watching_tests.gd
 ##
 ## The screen is the Jellyfin Decoder's `now_playing()` dictionary; the point is that Synth is told WHAT is on
 ## (series, season, episode) and the lines just said, rarely, and never as text in the world.
 extends SceneTree
 
-const Watching := preload("res://mods/xenu.synth_rift/scripts/synth_watching.gd")
+const Watching := preload("res://mods/xargon.synth_rift/scripts/synth_watching.gd")
 
 var _failed := 0
 var _count := 0

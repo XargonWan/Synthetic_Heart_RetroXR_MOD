@@ -2,7 +2,7 @@
 ## never cut off however long it takes, one that stops is given up on after `stall_sec`, an answer is not retried.
 extends SceneTree
 
-const AssetFetcher := preload("res://mods/xenu.synth_rift/scripts/asset_fetcher.gd")
+const AssetFetcher := preload("res://mods/xargon.synth_rift/scripts/asset_fetcher.gd")
 
 
 func _initialize() -> void:

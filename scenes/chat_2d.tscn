@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://mods/xenu.synth_rift/scripts/chat_2d.gd" id="1_ui"]
+[ext_resource type="Script" path="res://mods/xargon.synth_rift/scripts/chat_2d.gd" id="1_ui"]
 
 [node name="Chat2D" type="Control"]
 layout_mode = 3

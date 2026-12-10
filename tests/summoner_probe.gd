@@ -1,7 +1,7 @@
 ## The Summoner OBJECT, in a scene with the project's autoloads (not --script).
 ##
 ##   (started by tests/rift_harness.py, which plays Synth's side)
-##   PROBE_SERVER=127.0.0.1:8765 godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/summoner_probe.tscn
+##   PROBE_SERVER=127.0.0.1:8765 godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/summoner_probe.tscn
 ##
 ## What a player does: opens the object's menu, types the server and password, touches
 ## the screen. What must happen: the screen goes from red to Synth cyan, the teleport
@@ -14,8 +14,8 @@
 ## Lines are [probe].
 extends Node
 
-const SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
-const Sounds := preload("res://mods/xenu.synth_rift/scripts/summoner_sounds.gd")
+const SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
+const Sounds := preload("res://mods/xargon.synth_rift/scripts/summoner_sounds.gd")
 
 var _summoner: Node = null
 var _camera: Camera3D = null
@@ -287,7 +287,7 @@ func _menu_then_open() -> void:
 	ui._server_edit.text_submitted.emit(server)
 	ui._token_edit.text = "s3cret"
 	ui._token_edit.text_submitted.emit("s3cret")
-	var saved: Dictionary = JsonStore.read_dict("user://mods/xenu.synth_rift/settings.json", "xenu.synth_rift")
+	var saved: Dictionary = JsonStore.read_dict("user://mods/xargon.synth_rift/settings.json", "xargon.synth_rift")
 	_check(saved.get("server") == server and saved.get("token") == "s3cret", "typing in the menu saves the settings")
 
 	# The pod is NOT frozen from here on: a body that overlaps a rigid pod pushes it, and that

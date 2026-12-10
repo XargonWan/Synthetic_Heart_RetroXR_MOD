@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://mods/xenu.synth_rift/scripts/rift_summoner.gd" id="1_summoner"]
+[ext_resource type="Script" path="res://mods/xargon.synth_rift/scripts/rift_summoner.gd" id="1_summoner"]
 [ext_resource type="Script" path="res://Scripts/Objects/highlights/pickable_highlight.gd" id="2_highlight"]
 
 ; The body stops at the wall (R_OUT 0.455): the screen is bolted OUTSIDE it, and a collider

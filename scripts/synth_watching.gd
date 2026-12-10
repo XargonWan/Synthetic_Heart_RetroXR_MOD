@@ -1,6 +1,6 @@
 ## SynthWatching -- what they know about a screen in front of them: WHAT is on it and what was JUST SAID.
 ##
-## Pure. A machine that shows something (the Jellyfin Decoder from the xenu.jellyfin mod, or any other
+## Pure. A machine that shows something (the Jellyfin Decoder from the xargon.jellyfin mod, or any other
 ## object with a `now_playing()` method) answers a dictionary:
 ##   {playing, kind, title, series, season, episode, year, position_s, length_s, paused, text,
 ##    line?, recent?, words_from?}

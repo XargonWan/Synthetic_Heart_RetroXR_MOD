@@ -2,17 +2,17 @@
 ## socket (core/vessel_retroxr_api.py). Needs a server, so it is a probe, not a test.
 ##
 ##   XENU_SYNTH_URL=127.0.0.1:8765 godot --headless --path RetroXR \
-##       --script res://mods/xenu.synth_rift/tests/e2e_probe.gd
+##       --script res://mods/xargon.synth_rift/tests/e2e_probe.gd
 ##
 ## The server side (scratchpad harness) drives verbs through the real connector and
 ## prints what came back; this side prints what the body did. Lines are [probe].
 extends SceneTree
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
-const RiftLink := preload("res://mods/xenu.synth_rift/scripts/rift_link.gd")
-const SynthBody := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
-const RiftDispatch := preload("res://mods/xenu.synth_rift/scripts/rift_dispatch.gd")
-const AudioBytes := preload("res://mods/xenu.synth_rift/scripts/audio_bytes.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
+const RiftLink := preload("res://mods/xargon.synth_rift/scripts/rift_link.gd")
+const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
+const RiftDispatch := preload("res://mods/xargon.synth_rift/scripts/rift_dispatch.gd")
+const AudioBytes := preload("res://mods/xargon.synth_rift/scripts/audio_bytes.gd")
 
 var _link: Node
 var _body: CharacterBody3D

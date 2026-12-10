@@ -2,7 +2,7 @@
 ## greeting win over them, and they go back to the state afterwards; `summon` (presence) holds them back too.
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei godot --headless --path RetroXR \
-##       res://mods/xenu.synth_rift/tests/body_states_probe.tscn
+##       res://mods/xargon.synth_rift/tests/body_states_probe.tscn
 extends Node
 
 var _failed := 0
@@ -24,9 +24,9 @@ func _ready() -> void:
 	floor_body.add_child(shape)
 	floor_body.position = Vector3(0, -0.5, 0)
 	add_child(floor_body)
-	var body: CharacterBody3D = preload("res://mods/xenu.synth_rift/scripts/synth_body.gd").new()
+	var body: CharacterBody3D = preload("res://mods/xargon.synth_rift/scripts/synth_body.gd").new()
 	add_child(body)
-	var puppet: Node3D = preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd").new()
+	var puppet: Node3D = preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd").new()
 	add_child(puppet)
 	puppet.load_model(FileAccess.get_file_as_bytes(skin + "/model.vrm"))
 	for pair: Array in [["idle", "idle/Idle2.fbx"], ["greet", "greet/Standing Greeting.fbx"],

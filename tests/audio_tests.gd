@@ -1,9 +1,9 @@
 ## Their voice, from bytes to a stream: the WAV a Vox engine writes, and what is not playable.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/audio_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/audio_tests.gd
 extends SceneTree
 
-const AudioBytes := preload("res://mods/xenu.synth_rift/scripts/audio_bytes.gd")
+const AudioBytes := preload("res://mods/xargon.synth_rift/scripts/audio_bytes.gd")
 
 var _failed := 0
 var _count := 0

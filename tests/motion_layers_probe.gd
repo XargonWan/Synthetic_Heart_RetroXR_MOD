@@ -2,14 +2,14 @@
 ## and no frames to wait for: the puppet is stepped by hand.
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei godot --headless --path RetroXR \
-##       res://mods/xenu.synth_rift/tests/motion_layers_probe.tscn
+##       res://mods/xargon.synth_rift/tests/motion_layers_probe.tscn
 ##
 ## Every check has a control that must fail: the thinking window of the OLD descriptor (49..79) jumps, the same
 ## change with no crossfade jumps, a clip played as the base moves the legs the layer must not touch.
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
-const Body := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
+const Body := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 const STEP := 1.0 / 60.0
 
 var _failed := 0

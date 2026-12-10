@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put the packed mod on mod.io as a new file of the mod, with the release's version and notes.
 
-  publish_modio.py --zip dist/xenu.synth_rift-0.18.0.zip --version 0.18.0 --notes RELEASE.md --repo OWNER/NAME
+  publish_modio.py --zip dist/xargon.synth_rift-0.18.0.zip --version 0.18.0 --notes RELEASE.md --repo OWNER/NAME
                    [--readme README.md] [--thumbnail res/thumbnail.png] [--dry-run]
 
 Environment:

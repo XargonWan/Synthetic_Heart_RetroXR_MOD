@@ -1,6 +1,6 @@
 ## The teleport sounds and Synth's view of the room: pure, so they run with no room.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/sound_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/sound_tests.gd
 ##
 ## Nobody can listen to a test, so each case is a measurable fact about the sound that
 ## would be wrong if the sound were: a climb that does not climb, a loop with a seam, a
@@ -8,8 +8,8 @@
 ##   ... sound_tests.gd -- --write=/some/folder
 extends SceneTree
 
-const Sounds := preload("res://mods/xenu.synth_rift/scripts/summoner_sounds.gd")
-const View := preload("res://mods/xenu.synth_rift/scripts/summoner_view.gd")
+const Sounds := preload("res://mods/xargon.synth_rift/scripts/summoner_sounds.gd")
+const View := preload("res://mods/xargon.synth_rift/scripts/summoner_view.gd")
 
 var _failed := 0
 var _count := 0

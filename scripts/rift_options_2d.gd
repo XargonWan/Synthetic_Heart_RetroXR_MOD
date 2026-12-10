@@ -15,8 +15,8 @@ signal power_pressed
 signal forget_chat_pressed
 signal follow_me_toggled(on: bool)
 
-const RiftSettings := preload("res://mods/xenu.synth_rift/scripts/rift_settings.gd")
-const BodyCache := preload("res://mods/xenu.synth_rift/scripts/body_cache.gd")
+const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
+const BodyCache := preload("res://mods/xargon.synth_rift/scripts/body_cache.gd")
 
 const COLOR_BG := Color(0.08, 0.08, 0.16, 0.96)
 const COLOR_ROW := Color(0.65, 0.65, 0.80)

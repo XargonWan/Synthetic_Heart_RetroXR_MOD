@@ -8,7 +8,7 @@
 ## States: CLOSED -> CONNECTING -> HELLO (socket up, waiting for welcome) -> OPEN.
 extends Node
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
 
 enum State { CLOSED, CONNECTING, HELLO, OPEN }
 

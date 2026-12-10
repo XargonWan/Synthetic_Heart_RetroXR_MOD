@@ -3,10 +3,10 @@
 ## A small box stands where a seat would, to judge where the hips land (its height is a guess).
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei OUT=/some/folder godot --path RetroXR \
-##       --resolution 480x640 --position 20,20 res://mods/xenu.synth_rift/tests/posture_render_probe.tscn
+##       --resolution 480x640 --position 20,20 res://mods/xargon.synth_rift/tests/posture_render_probe.tscn
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
 
 var _cam: Camera3D
 

@@ -1,9 +1,9 @@
 ## The cached body must LOOK like the body it was made from. WINDOWED.
-##   SKIN=... [TIER=quest] godot --path RetroXR --resolution 640x480 res://mods/xenu.synth_rift/tests/cache_render_probe.tscn
+##   SKIN=... [TIER=quest] godot --path RetroXR --resolution 640x480 res://mods/xargon.synth_rift/tests/cache_render_probe.tscn
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
-const BodyCache := preload("res://mods/xenu.synth_rift/scripts/body_cache.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
+const BodyCache := preload("res://mods/xargon.synth_rift/scripts/body_cache.gd")
 
 
 func _ready() -> void:

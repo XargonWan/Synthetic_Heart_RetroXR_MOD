@@ -1,13 +1,13 @@
 ## Where there is a way to (SynthNav.reach_*), floor under their feet when nothing leashes them, and the survey the core asks
 ## for before it sends them walking (SynthBody.survey, a free `move`). Runs in a scene; headless is fine:
 ##
-##   godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/reach_probe.tscn
+##   godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/reach_probe.tscn
 ##
 ## Every check that could pass for the wrong reason has a CONTROL beside it (the same thing with the thing under test off).
 extends Node
 
-const SynthNav := preload("res://mods/xenu.synth_rift/scripts/synth_nav.gd")
-const SynthBody := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const SynthNav := preload("res://mods/xargon.synth_rift/scripts/synth_nav.gd")
+const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 
 var _count := 0
 var _failed := 0

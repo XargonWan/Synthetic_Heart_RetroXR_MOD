@@ -6,10 +6,10 @@
 ## anywhere; fetch the cartridge, put it in the Game Boy, take the Game Boy in their hands, switch it on, look at its
 ## screen; a cartridge that sits in a console is taken out of it before it is carried.
 ##
-##   godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/operate_probe.tscn
+##   godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/operate_probe.tscn
 extends Node
 
-const SynthBody := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 
 var _count := 0
 var _failed := 0

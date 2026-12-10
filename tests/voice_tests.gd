@@ -1,10 +1,10 @@
 ## VoiceRecorder against a stand-in for the `Microphone` autoload: it must join the consumers only while recording,
 ## hand the list back untouched, and say so (an empty clip) when no sound ever arrived.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/voice_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/voice_tests.gd
 extends SceneTree
 
-const VoiceRecorder := preload("res://mods/xenu.synth_rift/scripts/voice_recorder.gd")
+const VoiceRecorder := preload("res://mods/xargon.synth_rift/scripts/voice_recorder.gd")
 
 var _failed := 0
 var _count := 0

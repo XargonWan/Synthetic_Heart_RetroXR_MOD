@@ -1,12 +1,12 @@
 ## What a thing in the room is called when Synth is told about it, and who can see what: pure, so no room is needed.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/world_view_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/world_view_tests.gd
 ##
 ## The log of a real session had their told "Cable / Node3D", "@RigidBody3D@4173" and, once, nothing at all ("The  has
 ## appeared"), and asking for the "Game Boy" failed because the only thing they knew was `System`.
 extends SceneTree
 
-const W := preload("res://mods/xenu.synth_rift/scripts/world_view.gd")
+const W := preload("res://mods/xargon.synth_rift/scripts/world_view.gd")
 
 var _failed := 0
 var _count := 0

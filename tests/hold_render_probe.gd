@@ -2,11 +2,11 @@
 ## --headless: the dummy renderer returns a blank picture). One frame every FRAME_EVERY seconds from the moment the verb is sent.
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei OUT=/some/folder godot --path RetroXR --resolution 640x480 --position 20,20 \
-##       res://mods/xenu.synth_rift/tests/hold_render_probe.tscn
+##       res://mods/xargon.synth_rift/tests/hold_render_probe.tscn
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
-const SynthBody := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
+const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 const FRAME_EVERY := 0.7
 const FRAMES := 12
 

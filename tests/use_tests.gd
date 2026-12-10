@@ -2,13 +2,13 @@
 ## against stand-ins that have the same methods as a RetroXR TV, VCR and console (SynthUse asks by method name, so no room
 ## is needed).
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/use_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/use_tests.gd
 ##
 ## The line these cases hold: they switch things on, turn volumes, rewind, take media in and out, and they NEVER play: any
 ## request for a game is refused with the reason.
 extends SceneTree
 
-const U := preload("res://mods/xenu.synth_rift/scripts/synth_use.gd")
+const U := preload("res://mods/xargon.synth_rift/scripts/synth_use.gd")
 
 var _failed := 0
 var _count := 0

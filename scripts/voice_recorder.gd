@@ -10,7 +10,7 @@
 ## `get_libretro_node().PushMicrophoneFrames`, `hears_microphone_level`, `push_microphone_level`).
 extends RefCounted
 
-const AudioBytes := preload("res://mods/xenu.synth_rift/scripts/audio_bytes.gd")
+const AudioBytes := preload("res://mods/xargon.synth_rift/scripts/audio_bytes.gd")
 
 const MAX_SECONDS := 30.0
 

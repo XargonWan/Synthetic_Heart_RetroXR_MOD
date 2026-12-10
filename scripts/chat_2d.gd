@@ -12,7 +12,7 @@ signal send_back_requested
 ## The mic: first press starts listening, the next ends it and sends what was said.
 signal mic_pressed
 
-const RiftSettings := preload("res://mods/xenu.synth_rift/scripts/rift_settings.gd")
+const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
 const COLOR_BG := Color(0.08, 0.08, 0.16, 0.96)
 const COLOR_YOU := "#9fb3ff"
 const COLOR_SYNTH := "#6effff"

@@ -7,7 +7,7 @@
 ## player and out of the pod's front are told apart by where they stand. Lines are [probe]; exit code = failures.
 extends Node
 
-const SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
+const SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
 
 var _failed := 0
 var _pod: Node3D = null
@@ -16,7 +16,7 @@ var _t := 0.0
 var _done := false
 var _expect := ""
 var _ghost := false
-const RiftFollow := preload("res://mods/xenu.synth_rift/scripts/rift_follow.gd")
+const RiftFollow := preload("res://mods/xargon.synth_rift/scripts/rift_follow.gd")
 
 
 func _ready() -> void:

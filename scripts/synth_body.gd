@@ -9,16 +9,16 @@
 ## time (move) answers when it is done, which is why it is a coroutine.
 extends CharacterBody3D
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
-const ChatPanel := preload("res://mods/xenu.synth_rift/scripts/chat_panel.gd")
-const SummonerView := preload("res://mods/xenu.synth_rift/scripts/summoner_view.gd")
-const SynthRoutines := preload("res://mods/xenu.synth_rift/scripts/synth_routines.gd")
-const WorldView := preload("res://mods/xenu.synth_rift/scripts/world_view.gd")
-const ChatStore := preload("res://mods/xenu.synth_rift/scripts/chat_store.gd")
-const SynthNav := preload("res://mods/xenu.synth_rift/scripts/synth_nav.gd")
-const KaradaPuppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
-const AudioBytes := preload("res://mods/xenu.synth_rift/scripts/audio_bytes.gd")
-const VoiceRecorder := preload("res://mods/xenu.synth_rift/scripts/voice_recorder.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
+const ChatPanel := preload("res://mods/xargon.synth_rift/scripts/chat_panel.gd")
+const SummonerView := preload("res://mods/xargon.synth_rift/scripts/summoner_view.gd")
+const SynthRoutines := preload("res://mods/xargon.synth_rift/scripts/synth_routines.gd")
+const WorldView := preload("res://mods/xargon.synth_rift/scripts/world_view.gd")
+const ChatStore := preload("res://mods/xargon.synth_rift/scripts/chat_store.gd")
+const SynthNav := preload("res://mods/xargon.synth_rift/scripts/synth_nav.gd")
+const KaradaPuppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
+const AudioBytes := preload("res://mods/xargon.synth_rift/scripts/audio_bytes.gd")
+const VoiceRecorder := preload("res://mods/xargon.synth_rift/scripts/voice_recorder.gd")
 
 const WALK_SPEED := 1.1
 const ARRIVE_DISTANCE := 0.35

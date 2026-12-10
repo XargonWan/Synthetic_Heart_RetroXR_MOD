@@ -52,7 +52,7 @@ jobs:
 
       - name: Pack the mod
         if: steps.exists.outputs.found == 'false'
-        run: python3 tools/pack_mod.py --version "${{ steps.version.outputs.version }}" --out "dist/xenu.synth_rift-${{ steps.version.outputs.version }}.zip"
+        run: python3 tools/pack_mod.py --version "${{ steps.version.outputs.version }}" --out "dist/xargon.synth_rift-${{ steps.version.outputs.version }}.zip"
 
       - name: Release notes
         if: steps.exists.outputs.found == 'false'
@@ -66,7 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v${{ steps.version.outputs.version }}" \
-            "dist/xenu.synth_rift-${{ steps.version.outputs.version }}.zip" \
+            "dist/xargon.synth_rift-${{ steps.version.outputs.version }}.zip" \
             --repo "${{ github.repository }}" \
             --target "$GITHUB_SHA" \
             --title "Synthetic Heart Rift v${{ steps.version.outputs.version }}" \
@@ -94,6 +94,6 @@ jobs:
           MODIO_PAT: ${{ secrets.MODIO_PAT }}
           MODIO_MOD_SLUG: ${{ vars.MODIO_MOD_SLUG }}
         run: |
-          python3 tools/publish_modio.py --zip "dist/xenu.synth_rift-${{ steps.version.outputs.version }}.zip" \
+          python3 tools/publish_modio.py --zip "dist/xargon.synth_rift-${{ steps.version.outputs.version }}.zip" \
             --version "${{ steps.version.outputs.version }}" --notes RELEASE.md --repo "${{ github.repository }}" \
             --readme README.md --thumbnail res/thumbnail.png

@@ -2,16 +2,16 @@
 ## budget (RETROXR_TIER=quest) and measured; a synthetic mesh proves the morph pruning keeps the RIGHT shape.
 ##
 ##   SKINS=$HOME/gits/Synthetic_Heart/skins godot --headless --path RetroXR \
-##       --script res://mods/xenu.synth_rift/tests/budget_tests.gd
+##       --script res://mods/xargon.synth_rift/tests/budget_tests.gd
 ##
 ## Headless draws nothing, but the meshes, the textures' data and the files are all real, so the numbers are real.
 ## A headset is what settles the budget's own figures.
 extends SceneTree
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
-const VrmBudget := preload("res://mods/xenu.synth_rift/scripts/vrm_budget.gd")
-const VrmFace := preload("res://mods/xenu.synth_rift/scripts/vrm_face.gd")
-const BodyCache := preload("res://mods/xenu.synth_rift/scripts/body_cache.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
+const VrmBudget := preload("res://mods/xargon.synth_rift/scripts/vrm_budget.gd")
+const VrmFace := preload("res://mods/xargon.synth_rift/scripts/vrm_face.gd")
+const BodyCache := preload("res://mods/xargon.synth_rift/scripts/body_cache.gd")
 
 var _failed := 0
 var _count := 0

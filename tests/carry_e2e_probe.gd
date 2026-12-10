@@ -6,7 +6,7 @@
 ## taken out of the tree and freed, a new one added, scene_content_ready), played by hand. Lines are [probe].
 extends Node
 
-const SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
+const SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
 
 var _failed := 0
 var _room: Node3D = null

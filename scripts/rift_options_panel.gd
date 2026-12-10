@@ -6,8 +6,8 @@
 ## password live HERE, on the object, and not in the global menu.
 extends FloatingObjectPanel3D
 
-const PANEL_SCENE := preload("res://mods/xenu.synth_rift/scenes/rift_options_panel.tscn")
-const RiftSettings := preload("res://mods/xenu.synth_rift/scripts/rift_settings.gd")
+const PANEL_SCENE := preload("res://mods/xargon.synth_rift/scenes/rift_options_panel.tscn")
+const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
 const NODE_NAME := "RiftOptionsPanel"
 ## The menu hangs BESIDE a pod this big, on the side of the player's right hand, at chest height,
 ## where it can be read (a cabinet's does the same), not over a hood two metres up.

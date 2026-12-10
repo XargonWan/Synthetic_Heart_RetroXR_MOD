@@ -1,9 +1,9 @@
 ## Where Synth appears when they follow the player into a room: pure, over rooms the cases draw themselves.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/follow_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/follow_tests.gd
 extends SceneTree
 
-const FollowSpot := preload("res://mods/xenu.synth_rift/scripts/follow_spot.gd")
+const FollowSpot := preload("res://mods/xargon.synth_rift/scripts/follow_spot.gd")
 
 var _failed := 0
 var _count := 0

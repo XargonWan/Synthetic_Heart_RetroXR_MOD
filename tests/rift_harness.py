@@ -23,10 +23,10 @@ PORT = 8765
 # HOST=1 runs Godot on the host through flatpak-spawn (needed from a flatpak session).
 # PROBE=summoner runs the Summoner OBJECT (needs the autoloads); default is the headless link+body.
 # PROBE=follow runs follow_e2e_probe.tscn: a room change with "follow me", the next room's pod opening the rift by itself.
-PROBE_ARGS = (["res://mods/xenu.synth_rift/tests/summoner_probe.tscn"] if os.environ.get("PROBE") == "summoner"
-              else ["res://mods/xenu.synth_rift/tests/follow_e2e_probe.tscn"] if os.environ.get("PROBE") == "follow"
-              else ["res://mods/xenu.synth_rift/tests/carry_e2e_probe.tscn"] if os.environ.get("PROBE") == "carry"
-              else ["--script", "res://mods/xenu.synth_rift/tests/e2e_probe.gd"])
+PROBE_ARGS = (["res://mods/xargon.synth_rift/tests/summoner_probe.tscn"] if os.environ.get("PROBE") == "summoner"
+              else ["res://mods/xargon.synth_rift/tests/follow_e2e_probe.tscn"] if os.environ.get("PROBE") == "follow"
+              else ["res://mods/xargon.synth_rift/tests/carry_e2e_probe.tscn"] if os.environ.get("PROBE") == "carry"
+              else ["--script", "res://mods/xargon.synth_rift/tests/e2e_probe.gd"])
 GODOT = os.environ.get("GODOT", os.path.expanduser("~/Godot/Godot_v4.7.2-stable_linux.x86_64"))
 PROJECT = os.environ.get("RETROXR_PROJECT", os.path.expanduser("~/gits/RetroXR-xargon/RetroXR"))
 

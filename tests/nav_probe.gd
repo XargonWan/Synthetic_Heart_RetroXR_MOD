@@ -1,11 +1,11 @@
 ## Their way round things (SynthNav) and their body being STOPPED by loose objects instead of shooting them across the room.
 ## Runs in the real physics world (a scene, headless is fine):
 ##
-##   godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/nav_probe.tscn
+##   godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/nav_probe.tscn
 extends Node
 
-const SynthNav := preload("res://mods/xenu.synth_rift/scripts/synth_nav.gd")
-const SynthBody := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const SynthNav := preload("res://mods/xargon.synth_rift/scripts/synth_nav.gd")
+const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 
 var _count := 0
 var _failed := 0

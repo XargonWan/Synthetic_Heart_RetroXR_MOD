@@ -3,12 +3,12 @@
 ## is the animation's offset turned half a circle (x and z flipped) and scaled to their legs.
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei godot --headless --path RetroXR \
-##       --script res://mods/xenu.synth_rift/tests/puppet_tests.gd
+##       --script res://mods/xargon.synth_rift/tests/puppet_tests.gd
 ##
 ## No SKIN: nothing to test, which is a failure (a suite that ran nothing is not a pass).
 extends SceneTree
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
 ## Their proportions are not Mixamo's: arms and legs differ by a few centimetres.
 const TOLERANCE := 0.16
 

@@ -2,10 +2,10 @@
 ## too big, one not there): the model heard nothing and asked again, for ever (three `bring`s in one real session).
 ## Each case below is a way that ended silently; the control is a small box, which they do pick up.
 ##
-##   godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/routine_probe.tscn
+##   godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/routine_probe.tscn
 extends Node
 
-const SynthBody := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const SynthBody := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 
 var _count := 0
 var _failed := 0

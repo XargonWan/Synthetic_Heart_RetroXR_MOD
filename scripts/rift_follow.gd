@@ -10,8 +10,8 @@
 ## Static and node-free, like the other views, so the headless probes drive what the room runs.
 extends RefCounted
 
-const SUMMONER_SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
-const RiftSettings := preload("res://mods/xenu.synth_rift/scripts/rift_settings.gd")
+const SUMMONER_SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
+const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
 ## The longest a call waits for a room to come (a room is a few seconds to load; this is a safety net for a RetroXR with no
 ## room hook, where only a pod's own `_ready` can answer it).
 const WINDOW_MSEC := 60000

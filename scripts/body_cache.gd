@@ -11,7 +11,7 @@
 ## Only the three most recent bodies are kept.
 extends RefCounted
 
-const VrmBudget := preload("res://mods/xenu.synth_rift/scripts/vrm_budget.gd")
+const VrmBudget := preload("res://mods/xargon.synth_rift/scripts/vrm_budget.gd")
 
 const DIR := "user://synth_rift/bodies"
 ## Where bodies are kept (the tests point it at a folder of their own).

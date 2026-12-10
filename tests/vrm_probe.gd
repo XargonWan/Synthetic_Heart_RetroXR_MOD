@@ -1,7 +1,7 @@
 ## Can Godot load a Karada skin AT RUN TIME? A VRM model, then an FBX animation, and can the
 ## animation drive the model? Nothing here is the game's; it answers a question.
 ##
-##   VRM=/path/model.vrm FBX=/path/anim.fbx godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/vrm_probe.gd
+##   VRM=/path/model.vrm FBX=/path/anim.fbx godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/vrm_probe.gd
 extends SceneTree
 
 

@@ -2,7 +2,7 @@
 ##
 ## The model and the animations are Karada skin files (`/skins/<skin>/model.vrm`,
 ## `/skins/<skin>/animations/...`), served over the same host and port as the socket. They are
-## kept in `user://mods/xenu.synth_rift/cache/`, named by the sha256 the server's asset manifest
+## kept in `user://mods/xargon.synth_rift/cache/`, named by the sha256 the server's asset manifest
 ## gives them (`/api/karada/assets/manifest`), so a skin that changes is fetched again and one
 ## that did not is read from disk (the VRM is 19 MB). With no manifest the name is the path's
 ## and a cached file is trusted.
@@ -11,8 +11,8 @@
 ## accepted for a local or private address only, like the socket's.
 extends Node
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
-const CACHE_DIR := "user://mods/xenu.synth_rift/cache"
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
+const CACHE_DIR := "user://mods/xargon.synth_rift/cache"
 ## A download is given up on when NO byte has arrived for this long (not when it has taken long: their model is 25 MB, and a
 ## home server over wifi gave 85-250 KB/s, which a fixed 60 s total cut off every time and left them a blue capsule).
 const STALL_SEC := 20.0

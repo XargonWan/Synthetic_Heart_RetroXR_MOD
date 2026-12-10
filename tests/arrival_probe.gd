@@ -2,7 +2,7 @@
 ## WINDOWED (never --headless: the dummy renderer draws nothing).
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei OUT=/some/folder godot --path RetroXR --resolution 640x480 \
-##       --position 20,20 res://mods/xenu.synth_rift/tests/arrival_probe.tscn [-- --nowarm]
+##       --position 20,20 res://mods/xargon.synth_rift/tests/arrival_probe.tscn [-- --nowarm]
 ##
 ## Per frame while they fade in it checks that every part of them has the SAME transparency (nothing arrives
 ## after the rest) and it measures the frame times: a first draw that compiles pipelines and uploads textures
@@ -10,8 +10,8 @@
 ## the warm-up the hitch must show, or the number says nothing.
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
-const Body := preload("res://mods/xenu.synth_rift/scripts/synth_body.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
+const Body := preload("res://mods/xargon.synth_rift/scripts/synth_body.gd")
 
 var _failed := 0
 var _frames: Array[float] = []

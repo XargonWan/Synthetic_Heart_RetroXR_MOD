@@ -4,7 +4,7 @@
 ## 0.7 degrees can still turn a head by 4). It is how a descriptor's `loop` window is chosen: by measuring, not by eye.
 ## When no window closes well enough, the descriptor asks the client to make the repeat (`loop.blend_frames`).
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/loop_scan.gd -- <clip.fbx> [min frames]
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/loop_scan.gd -- <clip.fbx> [min frames]
 ##
 ## `min frames` (default 24) is the shortest window offered. Add `--within=A,B` to look only between frames A and B
 ## (the centre of a clip: its intro walks into the pose and its outro out of it).

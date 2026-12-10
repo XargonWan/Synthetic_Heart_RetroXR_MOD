@@ -2,10 +2,10 @@
 ## animation's own skeleton and in theirs, at rest and posed. Answers "why is they arched?".
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart-retroxr/skins/Rei CLIP="idle/Idle.fbx" godot --headless --path RetroXR \
-##       --script res://mods/xenu.synth_rift/tests/posture_probe.gd
+##       --script res://mods/xargon.synth_rift/tests/posture_probe.gd
 extends SceneTree
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
 
 
 func _initialize() -> void:

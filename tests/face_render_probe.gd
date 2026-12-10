@@ -1,10 +1,10 @@
 ## Photographs their face for a list of Karada `face` payloads, close up. WINDOWED (the dummy renderer is blank).
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei OUT=/some/folder godot --path RetroXR --resolution 480x480 \
-##       --position 20,20 res://mods/xenu.synth_rift/tests/face_render_probe.tscn
+##       --position 20,20 res://mods/xargon.synth_rift/tests/face_render_probe.tscn
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
 
 const CASES := [
 	["0_none", {}],

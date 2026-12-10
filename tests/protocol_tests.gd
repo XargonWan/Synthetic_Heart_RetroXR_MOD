@@ -1,15 +1,15 @@
 ## The rift protocol: pure, so it runs with no room, no headset and no server.
 ##
-##   godot --headless --path RetroXR --script res://mods/xenu.synth_rift/tests/protocol_tests.gd
+##   godot --headless --path RetroXR --script res://mods/xargon.synth_rift/tests/protocol_tests.gd
 ##
 ## Each case is a way the wire could go wrong: a server address spelled four ways,
 ## a verb that must never reach the body, a frame that is not a frame.
 extends SceneTree
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
-const View := preload("res://mods/xenu.synth_rift/scripts/summoner_view.gd")
-const ChatStore := preload("res://mods/xenu.synth_rift/scripts/chat_store.gd")
-const RiftSettings := preload("res://mods/xenu.synth_rift/scripts/rift_settings.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
+const View := preload("res://mods/xargon.synth_rift/scripts/summoner_view.gd")
+const ChatStore := preload("res://mods/xargon.synth_rift/scripts/chat_store.gd")
+const RiftSettings := preload("res://mods/xargon.synth_rift/scripts/rift_settings.gd")
 
 var _failed := 0
 var _count := 0

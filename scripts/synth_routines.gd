@@ -8,9 +8,9 @@
 ## running.
 extends Node
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
-const WorldView := preload("res://mods/xenu.synth_rift/scripts/world_view.gd")
-const Use := preload("res://mods/xenu.synth_rift/scripts/synth_use.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
+const WorldView := preload("res://mods/xargon.synth_rift/scripts/world_view.gd")
+const Use := preload("res://mods/xargon.synth_rift/scripts/synth_use.gd")
 
 signal done(kind: String, ok: bool, summary: String, data: Dictionary)
 

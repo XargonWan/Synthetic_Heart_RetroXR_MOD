@@ -17,9 +17,9 @@
 ## Only a Mixamo/VRoid pair is mapped (`BONES`). Anything else loads as a still model.
 extends Node3D
 
-const VrmFace := preload("res://mods/xenu.synth_rift/scripts/vrm_face.gd")
-const VrmBudget := preload("res://mods/xenu.synth_rift/scripts/vrm_budget.gd")
-const BodyCache := preload("res://mods/xenu.synth_rift/scripts/body_cache.gd")
+const VrmFace := preload("res://mods/xargon.synth_rift/scripts/vrm_face.gd")
+const VrmBudget := preload("res://mods/xargon.synth_rift/scripts/vrm_budget.gd")
+const BodyCache := preload("res://mods/xargon.synth_rift/scripts/body_cache.gd")
 
 ## [VRM bone, Mixamo bone] with {s} for the side: "L"/"Left" and "R"/"Right".
 const BODY_BONES := [

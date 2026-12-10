@@ -2,12 +2,12 @@
 ## and things set round them. FollowSpot's order is the suite's (follow_tests); this is whether the Summoner's questions
 ## to the physics world (floor under a spot, room for a body, a wall between) come out as it means them.
 ##
-##   godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/follow_probe.tscn
+##   godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/follow_probe.tscn
 ## Lines are [probe]; the exit code is the number of failures.
 extends Node
 
-const SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
-const RiftFollow := preload("res://mods/xenu.synth_rift/scripts/rift_follow.gd")
+const SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
+const RiftFollow := preload("res://mods/xargon.synth_rift/scripts/rift_follow.gd")
 
 var _failed := 0
 var _summoner: Node3D = null

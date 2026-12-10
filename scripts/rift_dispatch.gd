@@ -5,7 +5,7 @@
 ## The body does not play, and nothing here writes input to a console.
 extends RefCounted
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
 
 
 static func handle(body: Node, link: Node, id: int, action: String, payload: Dictionary) -> void:

@@ -2,10 +2,10 @@
 ## --headless (the dummy renderer returns a correctly sized blank picture).
 ##
 ##   OUT=/some/folder godot --path RetroXR --resolution 640x480 --position 20,20 \
-##       res://mods/xenu.synth_rift/tests/capsule_render_probe.tscn
+##       res://mods/xargon.synth_rift/tests/capsule_render_probe.tscn
 extends Node
 
-const SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
+const SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
 
 var _summoner: Node = null
 var _cam: Camera3D = null
@@ -127,11 +127,11 @@ func _with_synth(out: String) -> void:
 		return
 	_summoner._show_charging()
 	_summoner._screen_text("ONLINE")
-	var body: CharacterBody3D = preload("res://mods/xenu.synth_rift/scripts/synth_body.gd").new()
+	var body: CharacterBody3D = preload("res://mods/xargon.synth_rift/scripts/synth_body.gd").new()
 	add_child(body)
 	body.global_position = Vector3(0, 0, 1.5)
 	body.rotation.y = PI   # facing the player, who is on the +Z side
-	var puppet: Node3D = preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd").new()
+	var puppet: Node3D = preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd").new()
 	add_child(puppet)
 	puppet.load_model(FileAccess.get_file_as_bytes(skin + "/model.vrm"))
 	puppet.add_clip("idle", FileAccess.get_file_as_bytes(skin + "/animations/idle/Idle.fbx"))

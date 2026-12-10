@@ -34,7 +34,7 @@ class H(BaseHTTPRequestHandler):
 srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 env = dict(os.environ, FETCH_PORT=str(srv.server_address[1]))
-out = subprocess.run([GODOT, "--headless", "--path", PROJECT, "--script", "res://mods/xenu.synth_rift/tests/fetch_probe.gd"],
+out = subprocess.run([GODOT, "--headless", "--path", PROJECT, "--script", "res://mods/xargon.synth_rift/tests/fetch_probe.gd"],
                      env=env, capture_output=True, text=True, timeout=120).stdout
 lines = [l for l in out.splitlines() if l.startswith("[probe]") or "[Rift]" in l]
 print("\n".join(lines))

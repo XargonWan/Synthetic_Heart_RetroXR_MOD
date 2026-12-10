@@ -5,8 +5,8 @@
 ## edits it; the environment overrides it for probes (XENU_SYNTH_URL / _TOKEN).
 extends RefCounted
 
-const MOD_ID := "xenu.synth_rift"
-const FILE := "user://mods/xenu.synth_rift/settings.json"
+const MOD_ID := "xargon.synth_rift"
+const FILE := "user://mods/xargon.synth_rift/settings.json"
 const DEFAULT_SERVER := "127.0.0.1:8080"
 
 

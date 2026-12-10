@@ -8,13 +8,16 @@
 ## used it.
 extends RetroMod
 
-const SUMMONER_TYPE := "xenu.synth_rift:rift_summoner"
-const RiftFollow := preload("res://mods/xenu.synth_rift/scripts/rift_follow.gd")
+const SUMMONER_TYPE := "xargon.synth_rift:rift_summoner"
+const RiftFollow := preload("res://mods/xargon.synth_rift/scripts/rift_follow.gd")
+const LegacyIds := preload("res://mods/xargon.synth_rift/scripts/legacy_ids.gd")
 
 
 func register(api: ModApi) -> void:
+	# First of all: the data of the xenu.synth_rift this mod used to be published as, before anything reads it.
+	LegacyIds.migrate()
 	api.log_line("registering")
-	api.register_object(SUMMONER_TYPE, "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn",
+	api.register_object(SUMMONER_TYPE, "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn",
 		{"label": "Synthetic Heart Rift Summoner"})
 	# "Follow me": told whenever a room is up, to bring Synth into one that has no Summoner of its own. A RetroXR without
 	# the hook keeps the pods' own answer (their _ready takes the call).

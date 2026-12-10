@@ -2,10 +2,10 @@
 ## WINDOWED (never --headless): the dummy renderer returns a correctly sized blank picture.
 ##
 ##   SKIN=$HOME/gits/Synthetic_Heart/skins/Rei OUT=/some/folder godot --path RetroXR \
-##       --resolution 640x480 --position 20,20 res://mods/xenu.synth_rift/tests/puppet_probe.tscn
+##       --resolution 640x480 --position 20,20 res://mods/xargon.synth_rift/tests/puppet_probe.tscn
 extends Node
 
-const Puppet := preload("res://mods/xenu.synth_rift/scripts/karada_puppet.gd")
+const Puppet := preload("res://mods/xargon.synth_rift/scripts/karada_puppet.gd")
 
 var _cam: Camera3D
 

@@ -29,9 +29,9 @@ const SYNTH_CYAN := Color(0.43, 1.0, 1.0)
 ## logos on its flanks.
 const SYNTH_GREY := Color8(35, 35, 36)
 ## The logo (no text) on each flank of the tube, a square, its middle at this height.
-const LOGO_PATH := "res://mods/xenu.synth_rift/assets/synth_logo.png"
+const LOGO_PATH := "res://mods/xargon.synth_rift/assets/synth_logo.png"
 ## The same picture with only the cyan left: it glows like the trim, the grey does not.
-const LOGO_GLOW_PATH := "res://mods/xenu.synth_rift/assets/synth_logo_glow.png"
+const LOGO_GLOW_PATH := "res://mods/xargon.synth_rift/assets/synth_logo_glow.png"
 const LOGO_SIZE := 0.5
 const LOGO_HEIGHT_ABOVE_FLOOR := 1.6
 ## The screen is a hand-sized thing whatever the pod is: 12 x 7 cm, at about the height of

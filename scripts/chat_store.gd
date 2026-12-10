@@ -5,8 +5,8 @@
 ## (`forget`): the server's through a frame, this one here.
 extends RefCounted
 
-const MOD_ID := "xenu.synth_rift"
-const FILE := "user://mods/xenu.synth_rift/chat.json"
+const MOD_ID := "xargon.synth_rift"
+const FILE := "user://mods/xargon.synth_rift/chat.json"
 const KEEP := 60
 
 

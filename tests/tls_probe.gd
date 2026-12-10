@@ -2,12 +2,12 @@
 ## session is begun): does the TLS handshake get through?
 ##
 ##   XENU_SYNTH_URL=https://localhost:8000/ [VERIFY=1] godot --headless --path RetroXR \
-##       --script res://mods/xenu.synth_rift/tests/tls_probe.gd
+##       --script res://mods/xargon.synth_rift/tests/tls_probe.gd
 ##
 ## VERIFY=1 is the old behaviour (a certificate nobody vouches for is refused): the control.
 extends SceneTree
 
-const Protocol := preload("res://mods/xenu.synth_rift/scripts/rift_protocol.gd")
+const Protocol := preload("res://mods/xargon.synth_rift/scripts/rift_protocol.gd")
 
 var _peer := WebSocketPeer.new()
 var _t := 0.0

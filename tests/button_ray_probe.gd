@@ -1,8 +1,8 @@
 ## Where does a desktop crosshair end up when it aims at the capsule's screen?
-##   godot --headless --path RetroXR res://mods/xenu.synth_rift/tests/button_ray_probe.tscn
+##   godot --headless --path RetroXR res://mods/xargon.synth_rift/tests/button_ray_probe.tscn
 extends Node
 
-const SCENE := "res://mods/xenu.synth_rift/scenes/rift_summoner.tscn"
+const SCENE := "res://mods/xargon.synth_rift/scenes/rift_summoner.tscn"
 
 
 var _failed := 0
