@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Pack this mod into the zip RetroXR loads from <data root>/mods/, and check it the way the loader will.
 
-  python3 tools/pack_mod.py                       # writes dist/xenu.synth_rift-<version>.zip
+  python3 tools/pack_mod.py                       # writes dist/xargon.synth_rift-<version>.zip
   python3 tools/pack_mod.py --out some/where.zip
   python3 tools/pack_mod.py --version 0.19.0      # the release workflow: the version computed from the commits
 
-It mirrors RetroXR/Tools/mods/pack_mod.gd, which needs a whole RetroXR checkout and a Godot binary: a pack is
+It mirrors RetroXR/DevTools/mods/pack_mod.gd, which needs a whole RetroXR checkout and a Godot binary: a pack is
 source files only (.gd, .tscn, .json, .png and the like, the same list), laid out as mods/<id>/... and read back
 before this exits. The rules that matter, from the loader:
 
@@ -86,7 +86,7 @@ def collect() -> list[Path]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", help="the version to put in the pack's mod.json (the release's, computed from the history)")
-    ap.add_argument("--out", type=Path, help="zip to write (default: dist/xenu.synth_rift-<version>.zip)")
+    ap.add_argument("--out", type=Path, help="zip to write (default: dist/xargon.synth_rift-<version>.zip)")
     args = ap.parse_args()
 
     manifest = json.loads((ROOT / "mod.json").read_text(encoding="utf-8"))
