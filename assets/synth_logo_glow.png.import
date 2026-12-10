@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://co0d1intk6a1c"
-path="res://.godot/imported/synth_logo_glow.png-676c72272bb97fc1bf08f6c1ba1dbad0.ctex"
+path="res://.godot/imported/synth_logo_glow.png-15cd88a791c9b7d8c41b9bafb1ccba73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mods/xenu.synth_rift/assets/synth_logo_glow.png"
-dest_files=["res://.godot/imported/synth_logo_glow.png-676c72272bb97fc1bf08f6c1ba1dbad0.ctex"]
+source_file="res://mods/xargon.synth_rift/assets/synth_logo_glow.png"
+dest_files=["res://.godot/imported/synth_logo_glow.png-15cd88a791c9b7d8c41b9bafb1ccba73.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
